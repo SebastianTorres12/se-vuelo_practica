@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Button } from 'primereact/button';
 import { useNavigate } from "react-router-dom";
-import { getRequestById, updateStatusReserve } from '../../services/requests.service';
+import { getRequestById, updateStatusReserve, updateStatusUnreserve } from '../../services/requests.service';
 import { defaultValue } from '../../shared/request.model';
 import '../../App.css';
 
@@ -22,6 +22,11 @@ export const RequestsDetail = () => {
     window.history.back();
   }
 
+  const unreserve = () => {
+    updateStatusUnreserve(request);
+    window.history.back();
+  }
+
   return (
     <>
       <div className="row justify-content-center">
@@ -34,12 +39,19 @@ export const RequestsDetail = () => {
                 <div><span>Passenger: {request.passenger}</span></div>
                 <div><span>Destination: {request.destination}</span></div>
                 <div><span>Status: {request.status}</span></div>
+                <div><span>Comment: {request.comment}</span></div>
+
                 <br />
                 <Button
                   className="p-button-secondary"
                   onClick={() => navigate('/requests')}
                   label="Back" />{' '}
-                <Button onClick={reserve} className="p-button-primary" label='Reserve' />
+                {request.status === 'NEW' && (
+                  <Button onClick={reserve} className="p-button-primary" label='Reserve' />
+                )}
+                {request.status === 'RESERVED' && (
+                  <Button onClick={unreserve} className="p-button-danger" label='Unreserve' />
+                )}
               </div>
             </>
           )}

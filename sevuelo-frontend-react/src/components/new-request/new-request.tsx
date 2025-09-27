@@ -11,7 +11,8 @@ export const NewRequest = () => {
 
   const defaultValues = {
     passenger: '',
-    destination: ''
+    destination: '',
+    comment: ''
   }
   const { control, formState: { errors }, handleSubmit, reset } = useForm({ defaultValues });
 
@@ -19,6 +20,7 @@ export const NewRequest = () => {
     const newRequest = defaultValue;
     newRequest.passenger = data.passenger;
     newRequest.destination = data.destination;
+    newRequest.comment = data.comment;
     createRequest(newRequest);
     reset();
     window.location.href = "/requests"
@@ -45,6 +47,14 @@ export const NewRequest = () => {
                     <InputText id={field.name} {...field} />
                   )} />
                   <label htmlFor="destination" className={classNames({ 'p-error': errors.destination })}>Destination*</label>
+                </span>
+              </div>
+              <div className="field">
+                <span className="p-float-label">
+                  <Controller name="comment" control={control} render={({ field }) => (
+                    <InputText id={field.name} {...field} />
+                  )} />
+                  <label htmlFor="comment" className={classNames({ 'p-error': errors.comment })}>Comment</label>
                 </span>
               </div>
               <Button type="submit" label="Save" />

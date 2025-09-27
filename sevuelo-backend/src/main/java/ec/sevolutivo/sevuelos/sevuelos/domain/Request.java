@@ -36,6 +36,10 @@ public class Request implements Serializable {
     @Column(name = "status", nullable = false)
     private RequestStatus status;
 
+    @Size(max = 100)
+    @Column(name = "comment", length = 100)
+    private String comment;
+
     public Long getId() {
         return id;
     }
@@ -68,6 +72,13 @@ public class Request implements Serializable {
         this.status = status;
     }
 
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -93,6 +104,7 @@ public class Request implements Serializable {
                 ", passenger='" + getPassenger() + "'" +
                 ", destination='" + getDestination() + "'" +
                 ", status='" + getStatus() + "'" +
+                ", comment='" + getComment() + "'" +
                 "}";
     }
 }

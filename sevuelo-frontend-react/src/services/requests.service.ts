@@ -18,6 +18,11 @@ export const updateStatusReserve = (request: IRequest) => {
   return axios.put(requestUrl, request);
 };
 
+export const updateStatusUnreserve = (request: IRequest) => {
+  const requestUrl = `${apiUrl}/unreserve`;
+  return axios.put(requestUrl, request);
+};
+
 export const createRequest = (request: IRequest) => {
   const requestUrl = `${apiUrl}/requests`;
   return axios.post(requestUrl, request);

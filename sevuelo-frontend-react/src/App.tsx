@@ -21,7 +21,7 @@ export const App = () => {
 
   return (
     <>
-      <h2>{title}</h2>
+   
       <TabMenu model={items} activeIndex={activeIndex} onTabChange={(e) => {
         setActiveIndex(e.index);
         if (e.index === 0) {

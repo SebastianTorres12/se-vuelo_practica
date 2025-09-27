@@ -53,5 +53,12 @@ public class RequestResource {
         requestRepository.save(request);
     }
 
+    @PutMapping("/unreserve")
+    public void unreserve(@RequestBody Request request) {
+        log.debug("REST request to unreserve a flight");
+        request.setStatus(RequestStatus.NEW);
+        requestRepository.save(request);
+    }
+
 
 }

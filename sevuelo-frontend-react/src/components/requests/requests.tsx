@@ -22,12 +22,12 @@ export const Requests = () => {
       {requests && (
         <div className="table-responsive">
 
-          <DataTable value={requests} responsiveLayout="scroll">
+          <DataTable value={requests} responsiveLayout="scroll" emptyMessage="No Requests founds">
+            <Column header='Actions' body={request => <Button label='Details' onClick={() => navigate(`/requests/${request.id}`)} />} />
             <Column field='id' header='Id' />
             <Column field='passenger' header='Passenger' />
             <Column field='destination' header='Destination' />
             <Column field='status' header='Status' />
-            <Column header='Actions' body={request => <Button label='View' onClick={() => navigate(`/requests/${request.id}`)} />} />
           </DataTable>
         </div >
       )}
